@@ -111,3 +111,52 @@ From here, simply set the .saltBehaviour to a new instance of your salt behaviou
 Now, if you load the game, you should find yourself suddenly beating the rat race one grain at a time! 
 
 _Note: A salt that adds gold may not closely represent what you want to do. I encourage people to look through the base game code, and through my mod MoreSalts, to see how different salt behaviours can be implemented._
+
+# Customising your Salt with BasicMod
+
+So, now that you’re rich beyond belief, you may find yourself wanting to further customize the way your salt looks in game. There are a few methods and parameters you can use to do this.
+
+    public void Awake()
+        {
+            SaltFactory.onPreRegisterSaltEvent += (_, e) =>
+            {
+                ModSalt dsalt = SaltFactory.CreateSalt("Midas Salt");
+                dsalt.description = "Why waste all that money on a printer?";
+
+                Color gold = new Color(0.83f, 0.69f, 0.22f);
+                Color silver = new Color(0.75f, 0.75f, 0.75f);
+
+                dsalt.pileBgColor = gold;
+                dsalt.pileDetailsColor =silver;
+                dsalt.particleBgColor = gold;
+                dsalt.particleScratchesColor = silver;
+
+                dsalt.saltBehaviour = new TutorialSaltBehaviour();
+
+            };
+        }
+
+This code will add a description to your salt and change the colour of it's pile and particles.
+
+The next step is giving your salt a different image for it’s box. In Assets, you should find two images named “Default Salt Box Bottom.png” and “Default Salt Box Top.png”. I recommend using them as a starting point for your graphics.
+
+![](https://github.com/hxpmods/BasicMod/blob/main/Assets/Default%20Salt%20Box%20Bottom.png)
+![](https://github.com/hxpmods/BasicMod/blob/main/Assets/Default%20Salt%20Box%20Top.png)
+
+Once you’re happy with your design, make sure to save them as .png’s inside BepInEx/Assets. The specific file name doesn’t matter.
+
+![](https://github.com/hxpmods/BasicMod/blob/main/TutorialAssets/Tutorial%20Salt%20Box%20Bottom.png)
+![](https://github.com/hxpmods/BasicMod/blob/main/TutorialAssets/Tutorial%20Salt%20Box%20Top.png)
+_Is now a good time to mention I’m looking for an artist to collaborate on MoreSalts with.._
+
+Then, set the graphics paths for the salts to your new art like this:
+
+`dsalt.SetGraphicsPaths("Tutorial Salt Box Bottom.png", "Tutorial Salt Box Top.png");`
+
+When you compile and load you should find your new look Salt in the game:
+![](https://github.com/hxpmods/BasicMod/blob/main/TutorialAssets/Result.png)
+
+
+
+
+
