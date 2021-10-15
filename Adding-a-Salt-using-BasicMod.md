@@ -147,6 +147,7 @@ Once you’re happy with your design, make sure to save them as .png’s inside 
 
 ![](https://github.com/hxpmods/BasicMod/blob/main/TutorialAssets/Tutorial%20Salt%20Box%20Bottom.png)
 ![](https://github.com/hxpmods/BasicMod/blob/main/TutorialAssets/Tutorial%20Salt%20Box%20Top.png)
+
 _Is now a good time to mention I’m looking for an artist to collaborate on MoreSalts with.._
 
 Then, set the graphics paths for the salts to your new art like this:
